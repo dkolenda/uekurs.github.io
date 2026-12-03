@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreal Engine - animacje cz. 2 (notatka)</title>
+  <link rel="stylesheet" href="css/course-page.css">
+</head>
+<body>
+  <nav class="right-nav" aria-label="Nawigacja po rozdziałach">
+    <strong>Rozdziały</strong>
+    <a href="#streszczenie">Streszczenie</a>
+    <a href="#w-skrocie">W skrócie</a>
+    <a href="#szkielet">Szkielet</a>
+    <a href="#socket">Socket</a>
+    <a href="#mlot">Młot w dłoni</a>
+    <a href="#mixamo">Mixamo Converter</a>
+    <a href="#nagranie">Animacja z nagrania</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#materialy">Materiały</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Unreal Engine - notatka do zajęć</p>
+      <h1>Szkielet, sockety i animacje</h1>
+    </header>
+
+    <section class="intro-card" id="streszczenie">
+      <h2>Streszczenie</h2>
+      <p>
+        Ściąga do wykładu. Zobaczymy, jak szkielet porusza postacią, jak socketem włożyć jej młot do ręki,
+        jak wziąć gotowe animacje z Mixamo i jak zrobić własną animację z nagrania.
+      </p>
+    </section>
+
+    <section class="section" id="w-skrocie">
+      <h2>W skrócie</h2>
+      <div class="grid" aria-label="Najważniejsze pojęcia lekcji">
+        <article class="tile">
+          <span class="tile-icon">1</span>
+          <h3>Szkielet</h3>
+          <p>Ukryte <strong>kości</strong> w modelu. Ruszasz kość → rusza się model.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-icon">2</span>
+          <h3>Socket</h3>
+          <p><strong>Uchwyt</strong> na kości. Tu przypinasz młot, miecz, kapelusz.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-icon">3</span>
+          <h3>Mixamo Converter</h3>
+          <p>Darmowe animacje z <strong>Mixamo</strong> → gotowe do Unreala.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-icon">4</span>
+          <h3>Animacja z nagrania</h3>
+          <p>Nagrywasz siebie telefonem → UE 5.8 robi z tego <strong>animację</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SZKIELET ============ -->
+    <section class="section" id="szkielet">
+      <h2>Szkielet</h2>
+      <p class="lead">
+        Szkielet (<strong>Skeleton</strong>) to zestaw <strong>kości</strong> schowanych w modelu 3D.
+        Działa jak szkielet człowieka.
+      </p>
+
+      <figure class="media-card">
+        <img src="ktg_assets/img/ktg6_ex9.png" alt="Widok szkieletu postaci w Unreal Engine.">
+      </figure>
+
+      <h3>Jak to działa?</h3>
+      <ol class="steps">
+        <li><strong>Kości są w hierarchii.</strong> Dłoń → przedramię → ramię → kręgosłup.</li>
+        <li><strong>Ruszasz rodzica = ruszasz dzieci.</strong> Obrócisz ramię → dłoń leci razem z nim.</li>
+        <li><strong>Model jest „przyklejony” do kości.</strong> Każdy wierzchołek wie, które kości go ciągną (to się nazywa <em>skinning</em>).</li>
+      </ol>
+
+      <h3>Jak animujemy szkielet?</h3>
+      <ol class="steps">
+        <li>Animacja <strong>nie</strong> zapisuje ruchu modelu. Zapisuje <strong>ruch kości w czasie</strong>.</li>
+        <li>W wybranych chwilach (<strong>klatkach kluczowych</strong>) mówimy: ta kość jest tu i jest tak obrócona.</li>
+        <li>Między klatkami silnik sam <strong>dopowiada</strong> ruch (interpolacja).</li>
+        <li><strong>Animation Blueprint</strong> decyduje, którą animację grać (stoi / idzie / biegnie).</li>
+      </ol>
+
+      <div class="callout curiosity">
+        <span class="callout-icon" aria-label="Zapamiętaj" title="Zapamiętaj">i</span>
+        <span>
+          <strong>Ten sam szkielet = te same animacje.</strong> Dlatego jedną animację biegu można dać wielu postaciom.
+          Inny szkielet? Trzeba zrobić <strong>retarget</strong> (przepisanie animacji na nowe kości).
+        </span>
+      </div>
+
+      <h3>Gdzie znaleźć szkielet postaci?</h3>
+      <p>Otwórz Character → komponent <strong>Mesh</strong> → pole <strong>Skeletal Mesh Asset</strong>.</p>
+
+      <figure class="media-card">
+        <img src="ktg_assets/img/ktg6_ex7.png" alt="Pole Skeletal Mesh Asset w ustawieniach postaci.">
+      </figure>
+
+      <div class="grid" aria-label="Trzy zasoby postaci">
+        <article class="tile">
+          <span class="tile-icon">SK</span>
+          <h3>Skeleton</h3>
+          <p>Same kości. Szkielet bez ciała.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-icon">SKM</span>
+          <h3>Skeletal Mesh</h3>
+          <p>Model 3D podpięty pod szkielet. To widzi gracz.</p>
+        </article>
+        <article class="tile">
+          <span class="tile-icon">A</span>
+          <h3>Animation Sequence</h3>
+          <p>Nagrany ruch kości. Działa na danym szkielecie.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SOCKET ============ -->
+    <section class="section" id="socket">
+      <h2>Socket</h2>
+      <p class="lead">
+        <strong>Socket</strong> = punkt zaczepienia na kości. Mały „uchwyt”, do którego przypinamy przedmiot.
+      </p>
+
+      <ol class="steps">
+        <li><strong>Przyklejony do kości.</strong> Kość się rusza → socket też → przedmiot też.</li>
+        <li><strong>Ma swoje przesunięcie i obrót.</strong> Dzięki temu młot leży w dłoni, a nie wystaje z łokcia.</li>
+        <li><strong>Ma nazwę.</strong> Po tej nazwie szukamy go w Blueprincie, np. <code>weapon_socket</code>.</li>
+      </ol>
+
+      <details class="script-drawer" open>
+        <summary><span class="script-icon">UE</span> Jak dodać socket (krok po kroku)</summary>
+        <ol class="steps">
+          <li>Otwórz zasób <strong>Skeleton</strong> postaci.</li>
+          <li>W <strong>Skeleton Tree</strong> znajdź kość dłoni, np. <code>hand_r</code>.</li>
+          <li>Prawy przycisk → <strong>Add Socket</strong>.</li>
+          <li>Zmień nazwę na <code>weapon_socket</code>.</li>
+          <li>Prawy przycisk na sockecie → <strong>Add Preview Asset</strong> → wybierz młot.</li>
+          <li>Przesuń i obróć socket, aż młot dobrze leży w dłoni.</li>
+        </ol>
+      </details>
+
+      <div class="callout mistake">
+        <span class="callout-icon" aria-label="Uwaga" title="Uwaga">!</span>
+        <span>
+          <strong>Socket ≠ Slot.</strong> Socket przypina przedmiot do postaci.
+          Slot to kanał, przez który gra <strong>Animation Montage</strong>.
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ MŁOT ============ -->
+    <section class="section" id="mlot">
+      <h2>Młot w dłoni</h2>
+      <p class="lead">
+        Na scenie leży młot. Gracz w niego wchodzi → młot ląduje w jego dłoni.
+      </p>
+
+      <figure class="media-card">
+        <img src="ktg_assets/bp/ktg6b_bp_hammer_view.png" alt="Aktor młota z kulistą kolizją w podglądzie Blueprinta.">
+        <figcaption>Młot z kulą kolizji (<strong>Sphere</strong>). Kula wykrywa, że gracz podszedł.</figcaption>
+      </figure>
+
+      <h3>Co robi Blueprint? (8 kroków)</h3>
+      <ol class="steps">
+        <li><strong>On Component Begin Overlap (Sphere)</strong> – ktoś wszedł w kulę.</li>
+        <li><strong>Cast To BP_TopDownCharacter</strong> – czy to gracz? Jeśli nie, koniec.</li>
+        <li><strong>Get Socket Location</strong> (<code>weapon_socket</code>) – gdzie jest dłoń?</li>
+        <li><strong>SpawnActor Static Mesh Actor</strong> – tworzymy nowy aktor w miejscu dłoni.</li>
+        <li><strong>Is Valid</strong> – czy aktor się stworzył?</li>
+        <li><strong>Set Mobility → Movable</strong> + <strong>Set Static Mesh → sledge_hammer</strong> – dajemy mu wygląd młota.</li>
+        <li><strong>Set Actor Enable Collision → wyłączone</strong> – młot nie może przepychać gracza.</li>
+        <li><strong>Attach Actor To Component</strong> (Parent: <strong>Mesh</strong> gracza, Socket: <code>weapon_socket</code>, wszystko <strong>Snap to Target</strong>) → potem <strong>Destroy Actor</strong> (self) – znika młot z ziemi.</li>
+      </ol>
+
+      <details class="script-drawer">
+        <summary><span class="script-icon">BP</span> BP_Hammer</summary>
+        <div class="ue-blueprint-viewer" data-blueprint-viewer data-blueprint-title="BP_Hammer" data-bp-viewport-image="ktg_assets/bp/ktg6b_bp_hammer_view.png">
+          <button type="button" class="ue-blueprint-expand-button" data-bp-open-modal aria-label="Otwórz Blueprint na całą szerokość" title="Otwórz na całą szerokość">[]</button>
+
+          <aside class="ue-blueprint-sidebar" aria-label="Panel Blueprint BP_Hammer">
+            <section class="ue-panel">
+              <div class="ue-panel-title"><span>Components</span></div>
+              <div class="ue-tree" data-bp-components>
+                <div class="ue-tree-item" data-icon="BP" data-title="BP_Hammer (Self)">
+                  <div class="ue-tree-item" data-icon="C" data-title="DefaultSceneRoot">
+                    <div class="ue-tree-item" data-icon="M" data-title="StaticMesh" data-meta="sledge_hammer"></div>
+                    <div class="ue-tree-item" data-icon="S" data-title="Sphere" data-meta="Sphere Collision"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ue-panel">
+              <div class="ue-panel-title"><span>My Blueprint</span></div>
+              <div class="ue-section-label">GRAPHS</div>
+              <button class="ue-tree-item is-active" type="button" data-icon="G" data-title="EventGraph" data-blueprint-view="eventGraph" data-bp-label="EventGraph" data-bp-image="ktg_assets/bp/ktg6b_bp_hammer_event_graph.png"></button>
+            </section>
+          </aside>
+
+          <section class="ue-blueprint-main" aria-label="Podgląd Blueprint BP_Hammer">
+            <div class="ue-tabs" data-bp-tabs></div>
+            <div class="ue-toolbar">
+              <div class="ue-breadcrumb">
+                <span>BP_Hammer</span>
+                <span>&gt;</span>
+                <strong data-bp-title>EventGraph</strong>
+              </div>
+              <div class="ue-zoom-controls">
+                <button type="button" data-bp-zoom-out aria-label="Pomniejsz">-</button>
+                <button type="button" data-bp-zoom-reset aria-label="Resetuj przybliżenie">100%</button>
+                <button type="button" data-bp-zoom-in aria-label="Powiększ">+</button>
+              </div>
+            </div>
+            <div class="ue-graph-stage" data-bp-stage>
+              <div class="ue-graph-content" data-bp-content></div>
+            </div>
+          </section>
+        </div>
+      </details>
+
+      <div class="callout curiosity">
+        <span class="callout-icon" aria-label="Dlaczego" title="Dlaczego">?</span>
+        <span>
+          <strong>Dlaczego Movable?</strong> Nowy Static Mesh Actor startuje jako <em>Static</em>.
+          Statycznego nie da się ruszać ani przypiąć do biegającej postaci.
+        </span>
+      </div>
+
+      <div class="callout mistake">
+        <span class="callout-icon" aria-label="Uwaga" title="Uwaga">!</span>
+        <span>
+          <strong>Młot wisi w powietrzu albo jest krzywo?</strong> Sprawdź: nazwa socketu w Blueprincie musi być
+          <strong>identyczna</strong> jak w szkielecie. Literówka = młot ląduje w środku postaci.
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ MIXAMO ============ -->
+    <section class="section" id="mixamo">
+      <h2>Mixamo Converter</h2>
+      <p class="lead">
+        <strong>Mixamo</strong> (Adobe) ma mnóstwo darmowych animacji. Prosto z Mixamo nie pasują do Unreala.
+        <a href="https://terribilisstudio.fr/?section=home#close" target="_blank" rel="noopener"><strong>Mixamo Converter</strong> od Terribilis Studio</a> robi z nich gotowe animacje do UE.
+      </p>
+
+      <ol class="steps">
+        <li><strong>Pobierz</strong> animacje z <a href="https://www.mixamo.com/#/?page=1&amp;query=sword" target="_blank" rel="noopener">Mixamo</a> (<code>.fbx</code>).</li>
+        <li><strong>Wrzuć</strong> je do folderu z oryginalnymi animacjami (<em>Open the folder with original animations</em>).</li>
+        <li><strong>Kliknij</strong> „Click here to convert the animations”.</li>
+        <li><strong>Wyjmij</strong> gotowe pliki z drugiego folderu (<em>Open the folder with converted animations</em>). Mają dopisek <code>.UE</code>.</li>
+        <li><strong>Importuj</strong> do Unreala. Gotowe.</li>
+      </ol>
+
+      <figure class="media-card">
+        <img src="ktg_assets/img/ktg6b_mixamo_converter.png" alt="Mixamo Converter: po lewej animacje do konwersji, po prawej przekonwertowane pliki z dopiskiem .UE.">
+        <figcaption>Lewa kolumna: co wrzuciłeś. Prawa kolumna: co zabierasz do Unreala.</figcaption>
+      </figure>
+
+      <div class="callout curiosity">
+        <span class="callout-icon" aria-label="Informacja" title="Informacja">i</span>
+        <span>Nic nie poprawiasz ręcznie. <strong>Wrzucasz → klikasz → zabierasz.</strong></span>
+      </div>
+    </section>
+
+    <!-- ============ NAGRANIE ============ -->
+    <section class="section" id="nagranie">
+      <h2>Animacja z nagrania (UE 5.8)</h2>
+      <p class="lead">
+        Nagrywasz ruch telefonem albo kamerką → Unreal zamienia go na animację postaci. Bez specjalnych kombinezonów.
+      </p>
+
+      <figure class="media-card">
+        <img src="ktg_assets/img/ktg6_ex0.png" alt="Przykład nagrania przygotowanego do przetworzenia na animację.">
+      </figure>
+
+      <div class="callout curiosity">
+        <span class="callout-icon" aria-label="Wskazówka" title="Wskazówka">i</span>
+        <span><strong>Dobre nagranie</strong> = cała postać w kadrze, dobre światło, wyraźny ruch.</span>
+      </div>
+
+      <div class="callout mistake">
+        <span class="callout-icon" aria-label="Najpierw" title="Najpierw">!</span>
+        <span>
+          <strong>Najpierw pobierz z Fab:</strong> <em>MetaHuman Animator Markerless Motion Capture Plugin</em> (Epic Games).
+          Dodaj go do biblioteki → zainstaluj w silniku. Bez tego nic nie ruszy.
+          <img src="ktg_assets/img/ktg6b_fab_metahuman_animator.png" alt="Wtyczka MetaHuman Animator Markerless Motion Capture w sklepie Fab, zapisana w bibliotece." style="display:block; max-width:200px; max-height:200px; width:auto; height:auto; margin-top:12px; border-radius:8px;">
+        </span>
+      </div>
+
+      <details class="script-drawer">
+        <summary><span class="script-icon">UE</span> 6 kroków: od wideo do animacji</summary>
+        <ol class="steps">
+          <li>
+            Włącz <strong>wtyczki MetaHuman</strong>.
+            <figure class="media-card"><img src="ktg_assets/img/ktg6_ex1.png" alt="Lista wtyczek MetaHuman w Unreal Engine."></figure>
+          </li>
+          <li>
+            Otwórz <strong>Live Link Hub</strong>.
+            <figure class="media-card"><img src="ktg_assets/img/ktg6_ex2.png" alt="Opcja uruchomienia Live Link Hub." style="width:50%; height:auto;"></figure>
+          </li>
+          <li>
+            <strong>Capture Management</strong> → dodaj <strong>Mono Video Ingest</strong> → ustaw <strong>Take Directory</strong> → wybierz wideo → kolejka → start.
+            <figure class="media-card"><img src="ktg_assets/img/ktg6_ex3.png" alt="Konfiguracja Capture Management i Mono Video Ingest w Live Link Hub."></figure>
+          </li>
+          <li>
+            Utwórz zasób <strong>MetaHuman Performance</strong>.
+            <figure class="media-card"><img src="ktg_assets/img/ktg6_ex5.png" alt="Tworzenie zasobu MetaHuman Performance."></figure>
+          </li>
+          <li>
+            Ustaw <strong>Footage Capture Data</strong>, zaznacz <strong>Body Tracking</strong>, wybierz MetaHumana → <strong>Process</strong> → <strong>Export Animation</strong>.
+            <figure class="media-card"><img src="ktg_assets/img/ktg6_ex6.png" alt="Ustawienia MetaHuman Performance przed eksportem animacji."></figure>
+          </li>
+          <li>
+            <strong>Retarget Animation</strong> → wskaż nasz szkielet, np. <code>SKM_Quinn_Simple</code>.
+          </li>
+        </ol>
+
+        <div class="callout mistake">
+          <span class="callout-icon" aria-label="Na koniec" title="Na koniec">!</span>
+          <span>
+            <strong>Na koniec: retargeting!</strong> Animacja z nagrania jest zrobiona na szkielecie MetaHumana.
+            Żeby działała na <strong>naszej postaci</strong>, trzeba ją przenieść (<strong>retarget</strong>) na szkielet
+            wybranej postaci. Bez tego animacja nie zadziała.
+          </span>
+        </div>
+      </details>
+
+      <div class="callout curiosity">
+        <span class="callout-icon" aria-label="Ciekawostka" title="Ciekawostka">i</span>
+        <span>
+          <strong>Stary pomysł, nowe narzędzia.</strong> Prince of Persia (1989) – rotoskopia.
+          L.A. Noire (2011) – MotionScan. Wtedy: drogi sprzęt i godziny pracy. Dziś: telefon.
+        </span>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="section" id="quiz">
+      <h2>Quiz</h2>
+      <div class="quiz" data-quiz aria-label="Quiz: szkielet, sockety i animacje">
+        <div class="quiz-question">
+          <p>1. Co zapisuje animacja postaci?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" type="button">Kolor każdego wierzchołka.</button>
+            <button class="quiz-option" type="button" data-correct="true">Ruch kości w czasie.</button>
+            <button class="quiz-option" type="button">Pozycję kamery.</button>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Obracasz kość ramienia. Co się stanie z dłonią?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" type="button" data-correct="true">Obróci się razem z ramieniem.</button>
+            <button class="quiz-option" type="button">Zostanie w miejscu.</button>
+            <button class="quiz-option" type="button">Zniknie.</button>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Czym jest socket?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" type="button">Kanałem dla Animation Montage.</button>
+            <button class="quiz-option" type="button" data-correct="true">Punktem na kości, do którego przypinamy przedmiot.</button>
+            <button class="quiz-option" type="button">Rodzajem kolizji.</button>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>4. Który node przypina młot do dłoni?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" type="button">Get Socket Location.</button>
+            <button class="quiz-option" type="button">Set Mobility.</button>
+            <button class="quiz-option" type="button" data-correct="true">Attach Actor To Component.</button>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>5. Po co jest Mixamo Converter?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" type="button" data-correct="true">Żeby animacje z Mixamo działały na szkielecie Unreala.</button>
+            <button class="quiz-option" type="button">Żeby nagrywać ruch kamerą.</button>
+            <button class="quiz-option" type="button">Żeby tworzyć MetaHumany.</button>
+          </div>
+        </div>
+
+        <div class="quiz-result" aria-live="polite">
+          Wynik: <span data-quiz-score>0</span>/<span data-quiz-total>5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MATERIAŁY ============ -->
+    <section class="section" id="materialy">
+      <h2>Materiały</h2>
+      <div class="video-list" aria-label="Materiały do lekcji">
+        <a class="video-card" href="https://terribilisstudio.fr/?section=MC" target="_blank" rel="noopener">
+          <strong>Terribilis Studio – Mixamo Converter</strong>
+          <span>Darmowe narzędzie: animacje z Mixamo gotowe do Unreal Engine.</span>
+        </a>
+
+        <a class="video-card" href="https://www.mixamo.com/#/?page=1&amp;query=sword" target="_blank" rel="noopener">
+          <strong>Mixamo – animacje z mieczem</strong>
+          <span>Darmowa biblioteka animacji od Adobe (wyszukiwanie „sword”).</span>
+        </a>
+
+        <a class="video-card" href="https://www.youtube.com/watch?v=OSf3WGQUQsA&amp;t=12s">
+          <img src="https://img.youtube.com/vi/OSf3WGQUQsA/hqdefault.jpg" alt="Miniatura filmu Jak twórcy gier oszukują w animacjach.">
+          <strong>Jak twórcy gier oszukują w animacjach</strong>
+          <span>Sprytne uproszczenia, dzięki którym ruch w grach wygląda lepiej.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/course-page.js" defer></script>
+</body>
+</html>
