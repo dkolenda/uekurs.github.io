@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wstęp do tworzenia gier w Unreal Engine</title>
-  <meta name="description" content="Przekrojowy, darmowy kurs tworzenia gier i aplikacji interaktywnych w Unreal Engine — program, informacje organizacyjne i materiały.">
+  <meta name="description" content="Przekrojowy, darmowy kurs tworzenia gier i aplikacji interaktywnych w Unreal Engine — program i materiały.">
   <link rel="stylesheet" href="css/course-page.css">
   <link rel="stylesheet" href="css/home-page.css">
 </head>
@@ -12,9 +12,10 @@
   <nav class="right-nav" aria-label="Nawigacja po stronie kursu">
     <strong>Nawigacja</strong>
     <a href="#start">Start</a>
-    <a href="#program">Program kursu</a>
+    <a href="#program">Moduł 1: Wstęp do tworzenia gier</a>
+    <a href="#modul-2">Moduł 2: Programowanie w Unreal Engine</a>
+    <a href="#modul-3">Moduł 3: Level design</a>
     <a href="#o-kursie">O kursie</a>
-    <a href="#informacje">Informacje organizacyjne</a>
     <a href="#prowadzacy">Prowadzący</a>
   </nav>
 
@@ -22,38 +23,22 @@
     <header class="hero" id="start">
       <p class="eyebrow">Kurs KTG · Szkoła w Chmurze</p>
       <h1>Wstęp do tworzenia<br class="hero-title-break"> gier w Unreal Engine</h1>
-
-      <figure class="hero-banner-frame">
-        <img
-          class="hero-banner-img"
-          data-parallax="0.05"
-          data-parallax-max="10"
-          src="ktg_assets/img/baner2.png"
-          alt="Baner kursu: „Wstęp do tworzenia gier w Unreal Engine”, logo Unreal Engine, plakietka „Kurs online” oraz zrzuty ekranu edytora Unreal Engine."
-        >
-      </figure>
-
-      <div class="hero-below section">
-        <p class="hero-lead">
-          Przekrojowy kurs tworzenia gier i aplikacji interaktywnych — od pomysłu i prototypu, przez programowanie
-          i level design, aż po UX, animacje, narrację i AI.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-ghost" href="#program">Zobacz program kursu</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><span class="stat-num">20</span><span class="stat-label">godzin zajęć</span></div>
-          <div class="stat"><span class="stat-num">20</span><span class="stat-label">spotkań</span></div>
-          <div class="stat"><span class="stat-num">0</span><span class="stat-label">zł — kurs darmowy</span></div>
-        </div>
-      </div>
-
-      <a class="scroll-cue" href="#program" aria-label="Przewiń do sekcji „Program kursu”">↓</a>
     </header>
 
-    <section class="section reveal" id="program">
-      <h2>Szczegółowy program kursu</h2>
-      <p class="lead">20 spotkań — kliknij, aby rozwinąć zagadnienia poruszane na każdych zajęciach.</p>
+    <section class="section module module-light reveal" id="program" aria-labelledby="modul-1-title">
+      <p class="module-kicker"><span class="module-badge">Moduł 1</span> Lekcje 1–8</p>
+      <h2 id="modul-1-title">Wstęp do tworzenia gier</h2>
+
+      <figure class="module-banner-frame">
+        <img
+          class="module-banner-img"
+          src="ktg_assets/img/baner2.png"
+          width="1672"
+          height="941"
+          alt="Baner modułu „Wstęp do tworzenia gier w Unreal Engine”: logo Unreal Engine, plakietka „Kurs online” oraz zrzuty ekranu edytora Unreal Engine."
+        >
+      </figure>
+      <p class="lead">8 spotkań — kliknij, aby rozwinąć zagadnienia poruszane na każdych zajęciach.</p>
 
       <div class="timeline">
         <details class="timeline-item has-page">
@@ -189,7 +174,7 @@
           </div>
         </details>
 
-        <details class="timeline-item is-upcoming">
+        <details class="timeline-item has-page">
           <summary>
             <span class="timeline-num">8</span>
             <strong>Unreal Engine — animacje, cz. 3</strong>
@@ -201,22 +186,44 @@
             <li>Tworzenie własnych animacji</li>
             <li>Przykłady praktyczne: podlewanie grządki i użyźnianie gleby</li>
           </ul>
+          <div class="timeline-actions" aria-label="Materiały do lekcji 8">
+            <a class="timeline-action-btn" target="_blank" href="ktg_6b_unreal_engine_animation2.html">Notatka</a>
+          </div>
         </details>
+      </div>
+    </section>
 
-        <details class="timeline-item is-upcoming">
+    <section class="section module module-dark reveal" id="modul-2" aria-labelledby="modul-2-title">
+      <p class="module-kicker"><span class="module-badge">Moduł 2</span> Lekcje 9–17</p>
+      <h2 id="modul-2-title">Programowanie w Unreal Engine</h2>
+
+      <figure class="module-banner-frame">
+        <img
+          class="module-banner-img"
+          src="ktg_assets/img/baner_programowanie_ue.png"
+          width="1671"
+          height="941"
+          loading="lazy"
+          alt="Baner modułu „Programowanie w Unreal Engine”: plakietki C++ i Blueprint, fragment kodu klasy AMyActor, graf zdarzeń Blueprint oraz scena w edytorze Unreal Engine."
+        >
+      </figure>
+
+      <p class="lead">9 spotkań — kliknij, aby rozwinąć zagadnienia poruszane na każdych zajęciach.</p>
+
+      <div class="timeline">
+        <details class="timeline-item has-page">
           <summary>
             <span class="timeline-num">9</span>
-            <strong>Fabuła i narracja w grach</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span></span>
+            <strong>Unreal Engine — mechanika</strong>
+            <span class="timeline-date">04.12 15:30</span>
+            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
           </summary>
           <ul class="timeline-topics">
-            <li>Pacing — tempo opowiadania historii</li>
-            <li>Struktura trzech aktów</li>
-            <li>Monomit, czyli podróż bohatera</li>
-            <li>Teoria równowagi Tzvetana Todorova</li>
-            <li>Narracja emergentna</li>
-            <li>Narzędzia pisarza: konflikt, foreshadowing, fałszywy trop, retrospekcja i inne</li>
-            <li>Metody szybkiego tworzenia historii: graf świata, historia zbudowana wokół przedmiotu, siedem złotych pytań kryminalistycznych</li>
+            <li>Zmienne</li>
+            <li>Ekwipunek</li>
+            <li>Zliczanie punktów</li>
+            <li>Komunikacja między aktorami: Interface</li>
+            <li>Debugowanie</li>
           </ul>
         </details>
 
@@ -227,17 +234,119 @@
             <span class="timeline-tags"><span class="tag tag-p">P</span></span>
           </summary>
           <ul class="timeline-topics">
-            <li>Debugowanie</li>
             <li>Analiza zależności</li>
             <li>Podstawy zasad SOLID</li>
             <li>Funkcje</li>
-            <li>Komunikacja między aktorami: Interface, Event Dispatcher, Subsystem</li>
+            <li>Komunikacja między aktorami: Event Dispatcher, Subsystem</li>
           </ul>
         </details>
 
         <details class="timeline-item is-upcoming">
           <summary>
             <span class="timeline-num">11</span>
+            <strong>Unreal Engine — mechanika, cz. 3</strong>
+            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Zmienne publiczne i listy</li>
+            <li>Event Dispatchers</li>
+            <li>Przykład praktyczny: tworzymy zagadkę</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">12</span>
+            <strong>UI w praktyce</strong>
+            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Czym jest Widget?</li>
+            <li>Podstawy tworzenia UI w Unreal Engine</li>
+            <li>Przykłady praktyczne: HUD i ekwipunek</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">13</span>
+            <strong>Unreal Engine — mechanika, cz. 4</strong>
+            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Mapowanie sterowania</li>
+            <li>Obsługa kontrolera</li>
+            <li>Wykrywanie przedmiotów</li>
+            <li>Interakcja z obiektami w świecie gry</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">14</span>
+            <strong>AI aktorów</strong>
+            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Do czego potrzebujemy AI w grach?</li>
+            <li>Podejmowanie decyzji przez postacie</li>
+            <li>Podstawy zachowania NPC</li>
+            <li>Pierwsze własne AI w Unreal Engine</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">15</span>
+            <strong>Gość: Lead Virtual Production w Warner Bros. Discovery</strong>
+            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Jak tworzy się filmy z wykorzystaniem Unreal Engine?</li>
+            <li>Virtual Production od kuchni</li>
+            <li>Materiały i efekty specjalne</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">16</span>
+            <strong>AI aktorów, cz. 2</strong>
+            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Rozwijamy zachowania NPC</li>
+            <li>Łączymy AI z mechanikami naszej gry</li>
+          </ul>
+        </details>
+
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">17</span>
+            <strong>C++ i AI jako pomoc w programowaniu</strong>
+            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
+          </summary>
+          <ul class="timeline-topics">
+            <li>Po co Unreal Engine wykorzystuje C++?</li>
+            <li>Blueprinty a C++</li>
+            <li>Jak wygląda kod w projekcie Unreal Engine?</li>
+            <li>Czym jest „vibe coding”?</li>
+            <li>Jak korzystać z AI jako wsparcia podczas programowania — i gdzie trzeba na nie uważać?</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="section module module-locked reveal" id="modul-3" aria-labelledby="modul-3-title">
+      <p class="module-kicker"><span class="module-badge">Moduł 3</span> Lekcje 18–20</p>
+      <h2 id="modul-3-title">Level design</h2>
+
+      <p class="lead">3 spotkania — kliknij, aby rozwinąć zagadnienia poruszane na każdych zajęciach.</p>
+
+      <div class="timeline">
+        <details class="timeline-item is-upcoming">
+          <summary>
+            <span class="timeline-num">18</span>
             <strong>Wprowadzenie do level designu</strong>
             <span class="timeline-tags"><span class="tag tag-t">T</span></span>
           </summary>
@@ -252,20 +361,7 @@
 
         <details class="timeline-item is-upcoming">
           <summary>
-            <span class="timeline-num">12</span>
-            <strong>Unreal Engine — mechanika, cz. 3</strong>
-            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Zmienne publiczne i listy</li>
-            <li>Event Dispatchers</li>
-            <li>Przykład praktyczny: tworzymy zagadkę</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">13</span>
+            <span class="timeline-num">19</span>
             <strong>Level design — projektowanie w 2D</strong>
             <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
           </summary>
@@ -279,76 +375,7 @@
 
         <details class="timeline-item is-upcoming">
           <summary>
-            <span class="timeline-num">14</span>
-            <strong>UX i UI w grach</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Zasady projektowania dobrego interfejsu</li>
-            <li>Najczęstsze błędy</li>
-            <li>Interfejs diegetyczny</li>
-            <li>Otoczenie jako element interfejsu</li>
-            <li>Czym jest HUD?</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">15</span>
-            <strong>UI w praktyce</strong>
-            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Czym jest Widget?</li>
-            <li>Podstawy tworzenia UI w Unreal Engine</li>
-            <li>Przykłady praktyczne: HUD i ekwipunek</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">16</span>
-            <strong>Od pomysłu do prototypu</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Jak wygląda proces planowania i analizy?</li>
-            <li>Dla kogo tworzymy grę?</li>
-            <li>Podstawowa pętla rozgrywki — game loop</li>
-            <li>Prototypowanie i blockout</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">17</span>
-            <strong>Unreal Engine — mechanika, cz. 4</strong>
-            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Mapowanie sterowania</li>
-            <li>Obsługa kontrolera</li>
-            <li>Wykrywanie przedmiotów</li>
-            <li>Interakcja z obiektami w świecie gry</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">18</span>
-            <strong>Gość: Lead Virtual Production w Warner Bros. Discovery</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Jak tworzy się filmy z wykorzystaniem Unreal Engine?</li>
-            <li>Virtual Production od kuchni</li>
-            <li>Materiały i efekty specjalne</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">19</span>
+            <span class="timeline-num">20</span>
             <strong>Level design — projektowanie w 3D</strong>
             <span class="timeline-tags"><span class="tag tag-p">P</span></span>
           </summary>
@@ -356,48 +383,6 @@
             <li>Przenosimy projekt 2D do Unreal Engine</li>
             <li>Budujemy blockout poziomu</li>
             <li>Testujemy ścieżki gracza i czytelność przestrzeni</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">20</span>
-            <strong>AI aktorów</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Do czego potrzebujemy AI w grach?</li>
-            <li>Podejmowanie decyzji przez postacie</li>
-            <li>Podstawy zachowania NPC</li>
-            <li>Pierwsze własne AI w Unreal Engine</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">21</span>
-            <strong>AI aktorów, cz. 2 / spotkanie z gościem</strong>
-            <span class="timeline-tags"><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Rozwijamy zachowania NPC</li>
-            <li>Łączymy AI z mechanikami naszej gry</li>
-            <li>Temat spotkania z gościem zostanie podany po jego potwierdzeniu</li>
-          </ul>
-        </details>
-
-        <details class="timeline-item is-upcoming">
-          <summary>
-            <span class="timeline-num">22</span>
-            <strong>C++ i AI jako pomoc w programowaniu</strong>
-            <span class="timeline-tags"><span class="tag tag-t">T</span><span class="tag tag-p">P</span></span>
-          </summary>
-          <ul class="timeline-topics">
-            <li>Po co Unreal Engine wykorzystuje C++?</li>
-            <li>Blueprinty a C++</li>
-            <li>Jak wygląda kod w projekcie Unreal Engine?</li>
-            <li>Czym jest „vibe coding”?</li>
-            <li>Jak korzystać z AI jako wsparcia podczas programowania — i gdzie trzeba na nie uważać?</li>
           </ul>
         </details>
       </div>
@@ -446,65 +431,6 @@
           <strong>Interfejsy</strong>
           <span>Interaktywne UI, np. systemy multimedialne w samochodach.</span>
         </article>
-      </div>
-    </section>
-
-    <section class="section reveal" id="informacje">
-      <h2>Informacje organizacyjne</h2>
-
-      <div class="info-strip" aria-label="Podstawowe informacje o kursie">
-        <div class="info-card">
-          <strong>20 godzin</strong>
-          <span>łącznego czasu zajęć w ramach kursu.</span>
-        </div>
-        <div class="info-card">
-          <strong>20 spotkań</strong>
-          <span>teoretycznych i praktycznych, opisanych w programie kursu.</span>
-        </div>
-        <div class="info-card">
-          <strong>0 zł</strong>
-          <span>kurs w pełni darmowy dla uczniów Szkoły w Chmurze.</span>
-        </div>
-      </div>
-
-      <h3 style="margin-top: 26px;">Rodzaje spotkań</h3>
-      <p class="lead">Spotkania są podzielone na dwa rodzaje, czasem łączone w ramach jednych zajęć:</p>
-      <div class="legend-row">
-        <span class="legend-chip legend-t"><b>T</b> zajęcia teoretyczne — rozmawiamy o konkretnych zagadnieniach</span>
-        <span class="legend-chip legend-p"><b>P</b> zajęcia praktyczne — wspólnie tworzymy własną grę w Unreal Engine</span>
-      </div>
-
-      <h3 style="margin-top: 26px;">Kontakt i materiały</h3>
-      <div class="contact-row">
-        <div class="contact-card">
-          <span class="contact-icon">🔗</span>
-          <div>
-            <strong>Link do zajęć</strong>
-            <span>Pojawi się w komentarzu do wydarzenia 15 minut przed rozpoczęciem spotkania.</span>
-          </div>
-        </div>
-        <div class="contact-card">
-          <span class="contact-icon">💬</span>
-          <div>
-            <strong>Pytania po zajęciach</strong>
-            <span>Zadawajcie je w komentarzach pod wydarzeniem w aplikacji SwCh lub na naszej grupie <a href="https://discord.gg/wz2NytQ2kA" target="_blank" rel="noopener noreferrer">Discord</a>.</span>
-          </div>
-        </div>
-        <div class="contact-card">
-          <span class="contact-icon">📅</span>
-          <div>
-            <strong>Ankieta terminów</strong>
-            <span>Dajcie znać, w jakich terminach robić kolejne zajęcia: <a href="https://forms.gle/KFguqqn21eopVK5c7" target="_blank" rel="noopener noreferrer">formularz Google</a>.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="free-banner">
-        <span class="free-badge">🎁</span>
-        <p>
-          <strong>Ten kurs jest w pełni darmowy</strong> dla uczniów Szkoły w Chmurze — wszystkie programy
-          wykorzystywane w kursie, w tym Unreal Engine, są również darmowe.
-        </p>
       </div>
     </section>
 
